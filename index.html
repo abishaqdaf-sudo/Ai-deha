@@ -219,6 +219,67 @@
             animation: shineSweep 1.4s ease-in-out infinite;
         }
     </style>
+  
+  <style>
+  .santri-page {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    height: calc(100dvh - 3.5rem) !important;
+    width: 100% !important;
+  }
+
+  .santri-page[style*="display: block"] {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .santri-page > div,
+  .santri-page .w-full,
+  .santri-page .santri-page-content {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .santri-page > div {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .santri-page > div > div:first-child {
+    position: relative !important;
+    z-index: 10 !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .santri-page .santri-page-content > html,
+  .santri-page .santri-page-content > body,
+  .santri-page .santri-page-content > div {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .santri-page iframe {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+</style>
+  
+  
 </head>
 
 <body class="font-sans antialiased text-stone-800 dark:text-stone-100 bg-[#f7f5ec] dark:bg-[#091512] transition-colors duration-200 overflow-hidden app-viewport flex flex-col">
