@@ -1123,7 +1123,56 @@ kbd{font:600 11.5px ui-monospace,monospace;padding:3px 7px;border:1px solid var(
 .pv-dl-btn.tip::before{top:calc(100% + 5px);right:auto;left:14px;transform:rotate(-45deg);border:0;border-left:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12)}
 }</style>
 <style>body.page-mode .composer-wrap,body.page-mode .scroll-bottom{display:none!important}.page-view{padding-bottom:28px}</style>
-</head>
+<style>
+  body.page-mode .main {
+    overflow: hidden;
+  }
+
+  .page-view {
+    display: none;
+    flex: 1;
+    width: 100%;
+    height: calc(100dvh - 64px);
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .page-view.open {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .page-view > h1 {
+    display: none !important;
+  }
+
+  .page-view .page-box,
+  .page-view .page-box > div {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-view iframe {
+    flex: 1;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    display: block;
+  }
+</style>
+  
+  
+  </head>
 <body>
 <div class="app">
   <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="document.getElementById('sidebar').classList.remove('mobile-open');syncBackdrop()"></div>
@@ -1246,7 +1295,7 @@ kbd{font:600 11.5px ui-monospace,monospace;padding:3px 7px;border:1px solid var(
       </div>
     </header>
 
-    <section class="page-view" id="page-situs-resmi"><h1>SITUS RESMI</h1><div class="page-box">
+    <section class="page-view" id="page-situs-resmi"><h1></h1><div class="page-box">
 <div >
   <iframe
     src="https://pp-darul-hikam.blogspot.com/?app=1"
@@ -1256,7 +1305,7 @@ kbd{font:600 11.5px ui-monospace,monospace;padding:3px 7px;border:1px solid var(
   </iframe>
 </div>
 </div></section>
-<section class="page-view" id="page-pendaftaran"><h1>PENDAFTARAN</h1><div class="page-box">
+<section class="page-view" id="page-pendaftaran"><h1></h1><div class="page-box">
 <div >
   <iframe
     src="https://daftar-darulhikam.blogspot.com/?app=1"
@@ -1266,7 +1315,7 @@ kbd{font:600 11.5px ui-monospace,monospace;padding:3px 7px;border:1px solid var(
   </iframe>
 </div>
 </div></section>
-<section class="page-view" id="page-dehatube"><h1>DEHATUBE</h1><div class="page-box">
+<section class="page-view" id="page-dehatube"><h1></h1><div class="page-box">
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -1292,7 +1341,7 @@ kbd{font:600 11.5px ui-monospace,monospace;padding:3px 7px;border:1px solid var(
 </body>
 </html>
 </div></section>
-<section class="page-view" id="page-dehabook"><h1>DEHABOOK</h1><div class="page-box"><div >
+<section class="page-view" id="page-dehabook"><h1></h1><div class="page-box"><div >
   <iframe
     src="https://dehabook.blogspot.com/?app=1"
     style="width:100%;height:950px;border:0;border-radius:12px;"
@@ -1301,7 +1350,7 @@ kbd{font:600 11.5px ui-monospace,monospace;padding:3px 7px;border:1px solid var(
   </iframe>
 </div>
 </div></section>
-<section class="page-view" id="page-whatsdeha"><h1>WHATSDEHA</h1><div class="page-box">
+<section class="page-view" id="page-whatsdeha"><h1></h1><div class="page-box">
 <div >
   <iframe
     src="https://whatsdeha.blogspot.com/?app=1"
@@ -1311,7 +1360,7 @@ kbd{font:600 11.5px ui-monospace,monospace;padding:3px 7px;border:1px solid var(
   </iframe>
 </div>
 </div></section>
-<section class="page-view" id="page-radio"><h1>RADIO</h1><div class="page-box">
+<section class="page-view" id="page-radio"><h1></h1><div class="page-box">
 <div >
   <iframe
     src="https://radiodarulhikamfm.blogspot.com/?app=1"
@@ -1321,7 +1370,7 @@ kbd{font:600 11.5px ui-monospace,monospace;padding:3px 7px;border:1px solid var(
   </iframe>
 </div>
 </div></section>
-<section class="page-view" id="page-playlist"><h1>PLAYLIST</h1><div class="page-box"><!DOCTYPE html>
+<section class="page-view" id="page-playlist"><h1></h1><div class="page-box"><!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
