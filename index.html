@@ -548,8 +548,6 @@
     position: fixed;
     inset: 0;
     z-index: 100;
-    display: grid;
-    grid-template-rows: auto 2px 1fr;
     background: var(--paper);
     opacity: 0;
     visibility: hidden;
@@ -566,82 +564,102 @@
     transform: none;
     pointer-events: auto;
   }
-  .viewer-bar {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 62px;
-    padding: 9px 14px;
-    padding-top: calc(9px + env(safe-area-inset-top));
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-  }
-  .viewer-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    flex-shrink: 0;
-    padding: 9px 13px;
-    border: 0;
-    border-radius: 4px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: ui-sans-serif, system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .025em;
-    cursor: pointer;
-    transition: transform .15s ease, opacity .2s ease;
-  }
-  .viewer-back:hover { transform: translateX(-2px); opacity: .9; }
-  .viewer-back svg { width: 15px; height: 15px; }
-  .viewer-title {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-family: ui-sans-serif, system-ui, sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .viewer-fallback {
-    flex-shrink: 0;
-    font-family: ui-sans-serif, system-ui, sans-serif;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .04em;
-    color: var(--clay);
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
-    padding: 4px 0;
-  }
-  .viewer-progress {
-    background: linear-gradient(90deg, var(--green) 0 40%, transparent 40% 100%);
-    background-size: 220% 100%;
-    animation: viewer-load 1.1s ease-in-out infinite;
-    opacity: 0;
-  }
-  .viewer.is-loading .viewer-progress { opacity: 1; }
   .viewer iframe {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
     background: var(--card);
   }
-  @keyframes viewer-load {
-    0% { background-position: 100% 0; }
-    100% { background-position: -120% 0; }
+  .viewer-back {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,.42);
+    border-radius: 999px;
+    background: rgba(12, 21, 17, .34);
+    color: #fff;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    transition: box-shadow .2s ease, transform .15s ease, background .2s ease;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .viewer-progress { animation: none; background: var(--green); }
+  .viewer-back:hover { background: rgba(12, 21, 17, .48); }
+  .viewer-back.is-dragging {
+    cursor: grabbing;
+    transform: scale(1.04);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .32);
+  }
+  .viewer-back svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .viewer-back::after {
+    content: "";
+    width: 10px;
+    height: 14px;
+    margin-left: 2px;
+    opacity: .62;
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1.4px);
+    background-size: 4px 4px;
+  }
+  .viewer-title {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    z-index: 3;
+    transform: translateX(-50%);
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(12, 21, 17, .26);
+    color: #fff;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    pointer-events: none;
+  }
+  .viewer-fallback {
+    position: absolute;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 4;
+    padding: 7px 10px;
+    border: 1px solid rgba(255,255,255,.34);
+    border-radius: 999px;
+    background: rgba(12, 21, 17, .3);
+    color: #fff;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-decoration: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
   @media (max-width: 680px) {
-    .viewer-bar { gap: 10px; padding: 8px 10px; padding-top: calc(8px + env(safe-area-inset-top)); }
-    .viewer-back { font-size: 10px; padding: 8px 10px; }
+    .viewer-back { top: 10px; left: 10px; font-size: 10px; padding: 8px 10px; }
     .viewer-title { display: none; }
-    .viewer-fallback { font-size: 9px; }
+    .viewer-fallback { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
   }
 </style>
 </head>
@@ -834,17 +852,14 @@
 
 
   <section class="viewer" id="viewer" aria-hidden="true" aria-label="Penampil asisten">
-    <div class="viewer-bar">
-      <button class="viewer-back" id="viewerBack" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
-        <span>Kembali ke Panel</span>
-      </button>
-      <div class="viewer-title" id="viewerTitle"></div>
-      <a class="viewer-fallback" id="viewerFallback" href="#" title="Buka halaman langsung di tab ini">Buka langsung</a>
-    </div>
-    <div class="viewer-progress" aria-hidden="true"></div>
+    <button class="viewer-back" id="viewerBack" type="button" title="Klik untuk kembali, geser untuk memindahkan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Kembali ke Panel</span>
+    </button>
+    <div class="viewer-title" id="viewerTitle"></div>
+    <a class="viewer-fallback" id="viewerFallback" href="#" title="Buka halaman langsung di tab ini">Buka langsung</a>
     <iframe id="viewerFrame" title="Halaman asisten AI" src="about:blank" referrerpolicy="no-referrer"></iframe>
   </section>
 
@@ -1012,6 +1027,7 @@
     let resizeTimer;
     window.addEventListener('resize', () => {
       if (window.innerWidth > 680) mobileNav.classList.remove('is-hidden');
+      if (viewer.classList.contains('is-open')) clampBackButton();
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         if (!loader.classList.contains('is-hidden')) syncSkeletonToContent();
@@ -1022,20 +1038,112 @@
     const viewerFrame = $('viewerFrame');
     const viewerTitle = $('viewerTitle');
     const viewerFallback = $('viewerFallback');
+    const viewerBack = $('viewerBack');
+    const BACK_POS_KEY = 'dh-back-position';
+    let backDrag = null;
+    let backMoved = false;
+    let ignoreBackClick = false;
+
+    function clampBackButton() {
+      const margin = 10;
+      const width = viewerBack.offsetWidth;
+      const height = viewerBack.offsetHeight;
+      const left = Math.min(
+        Math.max(parseFloat(viewerBack.style.left) || 14, margin),
+        Math.max(margin, window.innerWidth - width - margin)
+      );
+      const top = Math.min(
+        Math.max(parseFloat(viewerBack.style.top) || 14, margin),
+        Math.max(margin, window.innerHeight - height - margin)
+      );
+      viewerBack.style.left = `${left}px`;
+      viewerBack.style.top = `${top}px`;
+      return { left, top };
+    }
+
+    function restoreBackPosition() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(BACK_POS_KEY) || 'null');
+        if (saved) {
+          viewerBack.style.left = `${saved.left}px`;
+          viewerBack.style.top = `${saved.top}px`;
+        }
+      } catch (error) {}
+      clampBackButton();
+    }
+
+    viewerBack.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      const rect = viewerBack.getBoundingClientRect();
+      backDrag = {
+        offsetX: event.clientX - rect.left,
+        offsetY: event.clientY - rect.top,
+        startX: event.clientX,
+        startY: event.clientY
+      };
+      backMoved = false;
+      viewerBack.classList.add('is-dragging');
+      viewerBack.setPointerCapture(event.pointerId);
+    });
+
+    viewerBack.addEventListener('pointermove', (event) => {
+      if (!backDrag) return;
+      if (Math.hypot(event.clientX - backDrag.startX, event.clientY - backDrag.startY) > 4) {
+        backMoved = true;
+      }
+      const margin = 10;
+      const left = Math.min(
+        Math.max(event.clientX - backDrag.offsetX, margin),
+        window.innerWidth - viewerBack.offsetWidth - margin
+      );
+      const top = Math.min(
+        Math.max(event.clientY - backDrag.offsetY, margin),
+        window.innerHeight - viewerBack.offsetHeight - margin
+      );
+      viewerBack.style.left = `${left}px`;
+      viewerBack.style.top = `${top}px`;
+    });
+
+    function finishBackDrag(event) {
+      if (!backDrag) return;
+      backDrag = null;
+      viewerBack.classList.remove('is-dragging');
+      if (viewerBack.hasPointerCapture(event.pointerId)) {
+        viewerBack.releasePointerCapture(event.pointerId);
+      }
+      if (backMoved) {
+        ignoreBackClick = true;
+        const position = clampBackButton();
+        localStorage.setItem(BACK_POS_KEY, JSON.stringify(position));
+        setTimeout(() => { ignoreBackClick = false; }, 80);
+      }
+    }
+
+    viewerBack.addEventListener('pointerup', finishBackDrag);
+    viewerBack.addEventListener('pointercancel', finishBackDrag);
+
+    viewerBack.addEventListener('click', (event) => {
+      if (ignoreBackClick) {
+        event.preventDefault();
+        return;
+      }
+      closeViewer();
+    });
 
     function openViewer(href, title) {
       viewerTitle.textContent = title;
       viewerFallback.href = href;
-      viewer.classList.add('is-loading', 'is-open');
+      viewer.classList.add('is-open');
       viewer.setAttribute('aria-hidden', 'false');
       viewerFrame.src = href;
       document.body.style.overflow = 'hidden';
+      restoreBackPosition();
       history.pushState({ viewer: true }, '', '#asisten');
-      $('viewerBack').focus();
+      viewerBack.focus({ preventScroll: true });
     }
 
     function closeViewer(fromHistory = false) {
-      viewer.classList.remove('is-open', 'is-loading');
+      viewer.classList.remove('is-open');
       viewer.setAttribute('aria-hidden', 'true');
       viewerFrame.src = 'about:blank';
       document.body.style.overflow = '';
@@ -1044,12 +1152,6 @@
         history.back();
       }
     }
-
-    viewerFrame.addEventListener('load', () => {
-      if (viewerFrame.src !== 'about:blank') viewer.classList.remove('is-loading');
-    });
-
-    $('viewerBack').addEventListener('click', () => closeViewer());
 
     document.querySelectorAll('a.card').forEach((card) => {
       card.addEventListener('click', (event) => {
@@ -1069,6 +1171,7 @@
 
     syncSkeletonToContent();
     restoreState();
+    restoreBackPosition();
   </script>
 </body>
 </html>
