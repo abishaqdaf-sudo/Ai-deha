@@ -37,6 +37,37 @@
   }
   .sidebar.hidden { margin-left: -260px; }
   .sidebar-header { padding: 12px; }
+  .sidebar-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sidebar-top-row .new-chat-btn {
+    flex: 1;
+  }
+  .sidebar-close-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .sidebar-close-btn:hover { background: var(--bg-hover); }
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 40;
+  }
   .new-chat-btn {
     width: 100%;
     padding: 12px;
@@ -308,7 +339,9 @@
   ::-webkit-scrollbar-thumb:hover { background: #666; }
 
   @media (max-width: 768px) {
-    .sidebar { position: fixed; z-index: 50; height: 100%; }
+    .sidebar { position: fixed; z-index: 100; height: 100%; box-shadow: 4px 0 24px rgba(0,0,0,.35); }
+    .sidebar-close-btn { display: flex; }
+    .sidebar-backdrop.show { display: block; }
     .suggestions { grid-template-columns: 1fr; }
   }
 
@@ -567,10 +600,13 @@
 <!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <button class="new-chat-btn" id="newChatBtn">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-      Percakapan Baru
-    </button>
+    <div class="sidebar-top-row">
+      <button class="new-chat-btn" id="newChatBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Percakapan Baru
+      </button>
+      <button class="sidebar-close-btn" id="closeSidebarBtn" type="button" title="Tutup Menu" aria-label="Tutup Menu">&#10005;</button>
+    </div>
     <select class="fmt-select" id="exportFormat" title="Format ekspor">
       <option value="json">Format ekspor: JSON</option>
       <option value="txt">Format ekspor: TXT</option>
@@ -613,6 +649,7 @@
   <div class="chat-history" id="chatHistory"></div>
   <div class="sidebar-footer"><div class="side-theme" id="sideTheme" role="switch" aria-checked="true" tabindex="0" title="Ganti mode gelap/terang"><span class="side-theme-label" id="sideThemeLabel">&#127769; Mode Gelap</span><span class="switch"><span class="knob"></span></span></div>AI Assistant &bull; v1.0</div>
 </div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
 <!-- MAIN -->
 <div class="main">
@@ -1005,14 +1042,12 @@
 
   function renderMarkdown(text) {
     const blocks = [];
-    // 1. Tangkap fenced code block ```lang\n...```
     let working = String(text).replace(/```([a-zA-Z0-9+#_.-]*)[ \t]*\r?\n([\s\S]*?)```/g, (m, lang, rawCode) => {
       blocks.push(buildCodeBoxHtml(lang, rawCode));
       return "\u0000" + (blocks.length - 1) + "\u0000";
     });
 
-    // 2. Fallback: jika AI menulis dokumen <!DOCTYPE html>... atau <html>... tanpa backtick
-    working = working.replace(/(?:<!doctype\s+html[\s\S]*?<\/html>|<html[\s\S]*?<\/html>|<svg\b[\s\S]*?<\/svg>)/gi, (rawHtml) => {
+    working = working.replace(/(?:<!doctype\s+html[\s\S]*?<\/html>|<html[\s>][\s\S]*?<\/html>|<svg\b[\s\S]*?<\/svg>)/gi, (rawHtml) => {
       blocks.push(buildCodeBoxHtml("", rawHtml));
       return "\u0000" + (blocks.length - 1) + "\u0000";
     });
@@ -2092,15 +2127,75 @@
   var sb=document.getElementById('sidebar'),pv=document.getElementById('pageView');
   function isFs(){return document.fullscreenElement||document.webkitFullscreenElement}
   function fs(){if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}var f=pv.requestFullscreen||pv.webkitRequestFullscreen;if(f){var r=f.call(pv);if(r&&r.catch)r.catch(function(){})}}
-  document.getElementById('pgMenuBtn').addEventListener('click',function(){sb.classList.toggle('hidden')});
+  document.getElementById('pgMenuBtn').addEventListener('click',function(){sb.classList.toggle('hidden');if(window.dispatchEvent)window.dispatchEvent(new Event('resize'));});
   document.getElementById('pgChatBtn').addEventListener('click',function(){location.hash=''});
   document.getElementById('pgFsBtn').addEventListener('click',fs);
   var was=false;
-  function sync(){var on=document.body.classList.contains('on-page');if(on&&!was)sb.classList.add('hidden');if(!on&&was)sb.classList.remove('hidden');was=on}
+  function sync(){var on=document.body.classList.contains('on-page');if(on&&!was)sb.classList.add('hidden');if(!on&&was)sb.classList.remove('hidden');was=on;if(window.dispatchEvent)window.dispatchEvent(new Event('resize'));}
   window.addEventListener('hashchange',function(){setTimeout(sync,0)});
-  document.querySelector('.side-menu').addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(function(){sb.classList.add('hidden')},0)});
-  document.getElementById('pageView').addEventListener('click',function(){if(document.body.classList.contains('on-page'))sb.classList.add('hidden')});
+  document.querySelector('.side-menu').addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(function(){sb.classList.add('hidden');if(window.dispatchEvent)window.dispatchEvent(new Event('resize'));},0)});
+  document.getElementById('pageView').addEventListener('click',function(){if(document.body.classList.contains('on-page')){sb.classList.add('hidden');if(window.dispatchEvent)window.dispatchEvent(new Event('resize'));}});
   sync();
+})();
+</script>
+<script>
+(function(){
+  var sb = document.getElementById('sidebar');
+  var closeBtn = document.getElementById('closeSidebarBtn');
+  var backdrop = document.getElementById('sidebarBackdrop');
+  var toggleBtn = document.getElementById('toggleSidebar');
+  var isMobile = function() { return window.innerWidth <= 768; };
+
+  function syncBackdrop() {
+    var open = !sb.classList.contains('hidden');
+    backdrop.classList.toggle('show', isMobile() && open);
+  }
+
+  function closeOnMobile() {
+    if (isMobile()) {
+      sb.classList.add('hidden');
+      syncBackdrop();
+    }
+  }
+
+  if (isMobile()) {
+    sb.classList.add('hidden');
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function() {
+      sb.classList.add('hidden');
+      syncBackdrop();
+    });
+  }
+
+  if (backdrop) {
+    backdrop.addEventListener('click', function() {
+      sb.classList.add('hidden');
+      syncBackdrop();
+    });
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+      setTimeout(syncBackdrop, 0);
+    });
+  }
+
+  document.querySelector('.side-menu').addEventListener('click', function(e) {
+    if (e.target.closest('a')) setTimeout(closeOnMobile, 0);
+  });
+
+  document.getElementById('chatHistory').addEventListener('click', function(e) {
+    if (e.target.closest('.chat-item') && !e.target.closest('.item-actions')) {
+      setTimeout(closeOnMobile, 0);
+    }
+  });
+
+  document.getElementById('newChatBtn').addEventListener('click', closeOnMobile);
+
+  window.addEventListener('resize', syncBackdrop);
+  syncBackdrop();
 })();
 </script>
 </body>
