@@ -2756,6 +2756,21 @@
     #darul-ai .composer-wrap { flex: 0 0 auto; }
     #darul-ai .html-box pre { max-height: 360px; overflow: auto; }
     #darul-ai .bubble { max-width: 100%; }
+
+    /* ===== Layar penuh di HP ===== */
+    @media (max-width: 768px) {
+      html, body { height: 100%; }
+      body { padding: 0 !important; min-height: 100dvh; overflow: hidden; }
+      #darul-ai {
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-height: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+      }
+    }
 </style>
 </head>
 <body>
@@ -3004,7 +3019,7 @@
     if (!root || root.dataset.portalInitialized === "1") return;
     root.dataset.portalInitialized = "1";
 
-    var API = "https://script.google.com/macros/s/AKfycbyPEvodsHB2gaWcLNftnM4vqDfYF0JPKdbPYWMNAe_gmWr3NOtkJhn1g3KiJIYadgTDoQ/exec";
+    var API = "https://script.google.com/macros/s/AKfycbyjEar7XwG_N-Gp_C9Ny2zkV7-1GK-RXIJBzhE6IMJjiVXhHqfzH9nbIefOucHC3HaTbg/exec";
     var STORAGE_KEY = "darul_hikam_ai_sessions_v1";
     var BOOKMARK_KEY = "darul-hikam-bookmarks-v1";
     var FONT_SIZE_KEY = "darul_hikam_font_size_v1";
