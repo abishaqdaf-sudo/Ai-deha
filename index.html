@@ -2741,6 +2741,21 @@
       #darul-ai .export-options { grid-template-columns: 1fr; }
     }
 
+
+    /* ===== Perbaikan scroll jawaban Asisten AI ===== */
+    #darul-ai .ai-view:not([hidden]) { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    #darul-ai .app { min-height: 0; overflow: hidden; }
+    #darul-ai .content {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      scrollbar-width: thin; scrollbar-color: #355a49 transparent;
+    }
+    #darul-ai .content::-webkit-scrollbar { width: 8px; }
+    #darul-ai .content::-webkit-scrollbar-thumb { background: #355a49; border-radius: 8px; }
+    #darul-ai .content::-webkit-scrollbar-track { background: transparent; }
+    #darul-ai .composer-wrap { flex: 0 0 auto; }
+    #darul-ai .html-box pre { max-height: 360px; overflow: auto; }
+    #darul-ai .bubble { max-width: 100%; }
 </style>
 </head>
 <body>
@@ -4260,6 +4275,7 @@
         var timer = setInterval(function () {
           pos = Math.min(fullText.length, pos + step);
           bot.bubble.textContent = fullText.slice(0, pos);
+          if (isNearBottom()) contentArea.scrollTop = contentArea.scrollHeight;
           if (pos >= fullText.length) finish(false);
         }, 18);
       });
@@ -4333,6 +4349,7 @@
           return;
         }
         renderBotContent(bot, finalText);
+        if (isNearBottom()) contentArea.scrollTop = contentArea.scrollHeight;
         persistCurrentTurn(displayText, file ? file.name : "", finalText);
         playSound();
         showNewMessageIndicator(bot.row);
