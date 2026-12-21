@@ -3185,14 +3185,18 @@
         top.appendChild(icon);
         top.appendChild(badge);
 
+
         var h3 = document.createElement("h3");
         h3.textContent = s.title;
         var p = document.createElement("p");
         p.textContent = s.desc;
         var domain = document.createElement("div");
         domain.className = "dir-domain";
-        domain.textContent = s.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        
+       
 
+        
+        
         var actions = document.createElement("div");
         actions.className = "dir-card-actions";
         var openBtn = document.createElement("button");
